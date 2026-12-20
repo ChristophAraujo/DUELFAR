@@ -1,0 +1,21 @@
+# Build output (exe, intermediates, cooked assets)
+Build/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.ipch
+*.aps
+
+# Python tools
+Tools/.venv/
+__pycache__/
+*.pyc
+
+# Runtime files written next to the executable
+imgui.ini
+*.log
+SmokeTest.png

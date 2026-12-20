@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Development|x64">
+      <Configuration>Development</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7A1C2E10-5B3D-4F0A-9C11-1D2E3F405A01}</ProjectGuid>
+    <RootNamespace>raylib</RootNamespace>
+    <ProjectName>raylib</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\BuildConfiguration.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\BuildSettings.props" />
+  </ImportGroup>
+  <PropertyGroup>
+    <OutDir>$(BuildDir)Intermediate\$(Configuration)\Lib\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>raylib\src;raylib\src\external\glfw\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>PLATFORM_DESKTOP;GRAPHICS_API_OPENGL_33;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DisableSpecificWarnings>4005;4244;4267;4305;4996;4018;4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="raylib\src\rcore.c" />
+    <ClCompile Include="raylib\src\rshapes.c" />
+    <ClCompile Include="raylib\src\rtextures.c" />
+    <ClCompile Include="raylib\src\rtext.c" />
+    <ClCompile Include="raylib\src\rmodels.c" />
+    <ClCompile Include="raylib\src\raudio.c" />
+    <ClCompile Include="raylib\src\utils.c" />
+    <ClCompile Include="raylib\src\rglfw.c" />
+    <ClInclude Include="raylib\src\raylib.h" />
+    <ClInclude Include="raylib\src\raymath.h" />
+    <ClInclude Include="raylib\src\rlgl.h" />
+    <ClInclude Include="raylib\src\config.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
